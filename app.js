@@ -18,6 +18,7 @@ $('lightLabs').innerHTML=`<div class="lab-row"><span>Total protein</span>${input
 $('albuminLabs').innerHTML=input('pa','胸水 albumin','g/dL')+input('sa','血清 albumin','g/dL');
 $('glucoseLabs').innerHTML=input('pg','胸水 glucose','mg/dL')+input('sg','血清 glucose（PD 選填）','mg/dL');
 $('cellLabs').innerHTML=input('lymph','Lymphocytes','%')+input('neut','Neutrophils','%')+input('ada','ADA','U/L');
+$('fluidLabs').innerHTML=input('phct','胸水 Hct','%')+input('bhct','周邊血 Hct','%')+input('tg','胸水 TG','mg/dL');
 $('sources').innerHTML=sourceData.map(([t,u,d])=>`<li><a href="${u}" target="_blank" rel="noopener noreferrer">${t} ↗</a><small>${d}</small></li>`).join('');
 const cases={
  hf:{title:'心衰竭・典型漏出液',note:'雙側胸水、容量過多。預期：Light 三項陰性；臨床支持心因性漏出液。',data:{stability:'stable',pus:'no',side:'bilateral',hf:true,overload:true,paired:'yes',pp:2,sp:6.8,pl:80,sl:200,ul:240,pa:1,sa:3.5,nt:3500,infection:'no'}},
@@ -25,9 +26,10 @@ const cases={
  infection:{title:'肺炎旁胸水・低 pH',note:'發燒、分隔胸水。預期：感染高風險，pH 7.10 應優先安全引流評估，毋須等待完整病因分類。',data:{stability:'stable',pus:'no',side:'right',fever:true,loculated:true,paired:'yes',pp:4.1,sp:6.5,pl:1800,sl:240,ul:240,ph:7.1,phReliable:'yes',pg:40,infection:'yes',culture:'unknown',neut:88,lymph:8}},
  malignancy:{title:'淋巴球優勢・腫瘤線索',note:'單側反覆胸水、消瘦與腫瘤線索。預期：滲出液；惡性疾病與結核均須鑑別，細胞學陰性不能單獨排除腫瘤。',data:{stability:'stable',pus:'no',side:'left',cancer:true,nonresponse:true,paired:'yes',pp:4.4,sp:6.8,pl:350,sl:220,ul:240,ph:7.34,phReliable:'yes',pg:75,infection:'no',lymph:82,neut:10,ada:18}},
  pd:{title:'腹膜透析・右側胸水',note:'PD 後新出現右側胸水，胸水 glucose 280、血清 120 mg/dL。預期：漏出液並提示胸腹膜交通；高糖是支持線索，仍需確認。',data:{stability:'stable',pus:'no',side:'right',pd:true,ckd:true,paired:'yes',pp:0.6,sp:6.4,pl:35,sl:200,ul:240,pg:280,sg:120,infection:'no'}},
+ chyle:{title:'術後乳白胸水・乳糜胸',note:'食道手術後新出現右側乳白胸水，TG 320 mg/dL、cholesterol 60 mg/dL。預期：Light 滲出液，TG >110 支持乳糜胸，需找胸管損傷並鑑別膿液。',data:{stability:'stable',pus:'no',side:'right',milky:true,paired:'yes',pp:3.6,sp:6.2,pl:140,sl:210,ul:240,chol:60,tg:320,infection:'no',lymph:85,neut:8}},
  missing:{title:'缺少配對血液・研究比較',note:'只有胸水 protein 3.4、LDH 120、cholesterol 60，缺少血清及 ULN。預期：Light 資料不足；研究 triple 為滲出液，兩者必須分開呈現。',data:{stability:'stable',pus:'no',side:'right',pp:3.4,pl:120,chol:60,infection:'unknown'}}
 };
-let step=0,lastResult=null,caseLabel='',caseOriginalNote='',dirty=false,proteinUnit='g/dL',glucoseUnit='mg/dL',pendingAction=null;
+let step=0,lastResult=null,caseLabel='',caseOriginalNote='',dirty=false,proteinUnit='g/dL',pendingAction=null;
 const names=['臨床起點','胸水分類','進一步判讀','病因鑑別','摘要與依據'];
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function num(v,d=3){return v===null?'—':Number(v.toFixed(d)).toString();}
@@ -60,11 +62,14 @@ function update(){
  $('liveBarFlag').className=r.urgent.length?'flag':'';$('liveBarFlag').textContent=r.urgent.length?'優先處理 '+r.urgent.length:'';
 }
 function summary(r,raw){
- const [title,en]=classification(r),lines=['成人胸水鑑別評估摘要','工具版本 v1.1｜文獻檢視 2026-10-20',caseLabel?'教學病例（虛構）：'+caseLabel:'個別評估（未輸入識別資料）','',`Light’s criteria：${title} / ${en}`,`可判讀 ${r.known}/3 項，陽性 ${r.positive}/3 項。`];
+ const [title,en]=classification(r),lines=['成人胸水鑑別評估摘要','工具版本 v1.2｜文獻檢視 2026-10-25',caseLabel?'教學病例（虛構）：'+caseLabel:'個別評估（未輸入識別資料）','',`Light’s criteria：${title} / ${en}`,`可判讀 ${r.known}/3 項，陽性 ${r.positive}/3 項。`];
  r.criteria.forEach(c=>lines.push(`• ${c.name}：${num(c.value,4)}；門檻 >${num(c.threshold,4)}；${c.positive===null?'未完成':c.positive?'陽性':'陰性'}`));
- lines.push('','輸入數值：');for(const [k,label]of Object.entries(PleuralEngine.labels)){if(raw[k]!==''&&raw[k]!=null)lines.push(raw[k]==='invalid'?`${label}：（無效輸入）`:`${label}：${raw[k]} ${['pp','sp','pa','sa'].includes(k)?raw.proteinUnit:['pg','sg'].includes(k)?'mg/dL':['pl','sl','ul','ada'].includes(k)?'U/L':k==='nt'?'pg/mL':k==='chol'?'mg/dL':['lymph','neut'].includes(k)?'%':''}`);}
+ lines.push('','輸入數值：');for(const [k,label]of Object.entries(PleuralEngine.labels)){if(raw[k]!==''&&raw[k]!=null)lines.push(raw[k]==='invalid'?`${label}：（無效輸入）`:`${label}：${raw[k]} ${['pp','sp','pa','sa'].includes(k)?raw.proteinUnit:['pg','sg','tg'].includes(k)?'mg/dL':['pl','sl','ul','ada'].includes(k)?'U/L':k==='nt'?'pg/mL':k==='chol'?'mg/dL':['lymph','neut','phct','bhct'].includes(k)?'%':''}`);}
  const checked=[...backgrounds,...clues].filter(([k])=>raw[k]).map(([,label])=>label);
- lines.push('','背景／線索：'+(checked.join('、')||'尚未勾選（不代表陰性）'),`穩定度：${{unknown:'未評估',stable:'目前穩定',unstable:'不穩定'}[raw.stability]}`,`膿液：${{unknown:'未評估',yes:'是',no:'否'}[raw.pus]}；感染疑慮：${{unknown:'未評估',yes:'是',no:'目前不懷疑'}[raw.infection]}`,`胸水分布：${{unknown:'未確認',right:'右側',left:'左側',bilateral:'雙側'}[raw.side]}`,`配對採檢：${{unknown:'未確認',yes:'接近同時',no:'不同時'}[raw.paired]}`,`pH 品質：${{unknown:'未確認',yes:'可靠',no:'不可靠／待核對'}[raw.phReliable]}`,'',`SPAG：${num(r.spag,2)} g/dL；protein gradient：${num(r.protGap,2)} g/dL`,r.pseudo?'假性滲出液：臨床背景與梯度支持可能；保留 Light 分類，仍需排除混合病因。':'假性滲出液：未獲本工具支持或不適用，不能據此排除。','',r.infection.title,r.infection.text);
+ lines.push('','背景／線索：'+(checked.join('、')||'尚未勾選（不代表陰性）'),`穩定度：${{unknown:'未評估',stable:'目前穩定',unstable:'不穩定'}[raw.stability]}`,`膿液：${{unknown:'未評估',yes:'是',no:'否'}[raw.pus]}；感染疑慮：${{unknown:'未評估',yes:'是',no:'目前不懷疑'}[raw.infection]}`,`胸水分布：${{unknown:'未確認',right:'右側',left:'左側',bilateral:'雙側'}[raw.side]}`,`配對採檢：${{unknown:'未確認',yes:'接近同時',no:'不同時'}[raw.paired]}`,...(raw.ph!==''?[`pH 品質：${{unknown:'未確認',yes:'可靠',no:'不可靠／待核對'}[raw.phReliable]}`]:[]),'',`SPAG：${num(r.spag,2)} g/dL；protein gradient：${num(r.protGap,2)} g/dL`,r.pseudo?'假性滲出液：臨床背景與梯度支持可能；保留 Light 分類，仍需排除混合病因。':'假性滲出液：未獲本工具支持或不適用，不能據此排除。','',r.infection.title,r.infection.text);
+ if(r.hctRatio!==null)lines.push(`胸水／周邊血 Hct 比值：${num(r.hctRatio,2)}（${r.hemothorax?'≥0.5，符合血胸':'<0.5，不符合血胸'}）`);
+ if(r.tgLevel)lines.push(`胸水 TG：${{chyle:'>110 mg/dL，支持乳糜胸',equivocal:'50–110 mg/dL，需驗 chylomicrons',low:'<50 mg/dL，乳糜胸可能性低'}[r.tgLevel]}`);
+ if(r.pseudoChyle)lines.push('Cholesterol >200 mg/dL 且 TG 未 >110：支持假性乳糜胸。');
  if(raw.chol!=='')lines.push('',`2026 研究 triple combination：${{invalid:'輸入有誤',incomplete:'資料不足',exudate:'滲出液',transudate:'漏出液'}[r.triple]}（僅研究比較，不能取代 Light）`);
  if(r.urgent.length)lines.push('','【優先處理】',...r.urgent);
  if(r.errors.length)lines.push('','【輸入錯誤】',...r.errors);
@@ -73,16 +78,18 @@ function summary(r,raw){
 }
 function go(n,focus=true){step=Math.max(0,Math.min(4,n));document.querySelectorAll('[data-panel]').forEach(e=>e.hidden=Number(e.dataset.panel)!==step);document.querySelectorAll('[data-step]').forEach(e=>{const on=Number(e.dataset.step)===step;e.classList.toggle('active',on);if(on)e.setAttribute('aria-current','step');else e.removeAttribute('aria-current');});$('prev').disabled=step===0;$('next').hidden=step===4;$('next').textContent=step<4?'下一步：'+names[step+1]+' →':'';$('stepProgress').textContent='0'+(step+1)+' / 05';if(focus){const panel=document.querySelector(`[data-panel="${step}"]`);panel.setAttribute('tabindex','-1');panel.focus({preventScroll:true});$('urgent').scrollIntoView({behavior:'smooth',block:'start'});}}
 function syncUnits(){document.querySelectorAll('.protein-unit').forEach(e=>e.textContent=$('proteinUnit').value);}
-function clear(){form.reset();proteinUnit='g/dL';glucoseUnit='mg/dL';caseLabel='';dirty=false;$('caseNote').hidden=true;$('caseSelect').value='';$('copyStatus').textContent='';syncUnits();update();go(0);}
+function clear(){form.reset();proteinUnit='g/dL';caseLabel='';dirty=false;$('caseNote').hidden=true;$('caseSelect').value='';$('copyStatus').textContent='';syncUnits();update();go(0);}
 function confirmAction(title,fn){if(!dirty){fn();return;}$('dialogTitle').textContent=title;pendingAction=fn;$('confirmDialog').showModal();}
 function loadCase(key){const c=cases[key];if(!c){$('caseNote').hidden=false;$('caseNote').textContent='請先選擇一個教學病例。';return;}clear();for(const[k,v]of Object.entries(c.data)){const e=form.elements.namedItem(k);if(e.type==='checkbox')e.checked=v;else e.value=v;}caseLabel=c.title;caseOriginalNote=c.note;dirty=true;$('caseSelect').value=key;$('caseNote').hidden=false;$('caseNote').textContent='虛構教學病例｜'+c.note;update();go(key==='missing'?1:0);if(key==='missing')document.querySelector('.research').open=true;}
 form.addEventListener('submit',e=>e.preventDefault());
-form.addEventListener('input',e=>{if(['proteinUnit','glucoseUnit'].includes(e.target.id))return;dirty=true;if(caseLabel){$('caseNote').textContent='虛構教學病例（已編輯）｜原始題目：'+caseOriginalNote;}update();});
-form.addEventListener('change',e=>{const id=e.target.id;if(id==='proteinUnit'||id==='glucoseUnit'){const isP=id==='proteinUnit',old=isP?proteinUnit:glucoseUnit,newUnit=e.target.value;const keys=isP?['pp','sp','pa','sa']:['pg','sg'];const factor=isP?(old==='g/dL'?10:.1):(old==='mg/dL'?1/18:18);if(old!==newUnit)for(const k of keys)if($(k).value!=='')$(k).value=Number((Number($(k).value)*factor).toFixed(9));if(isP)proteinUnit=newUnit;else glucoseUnit=newUnit;syncUnits();dirty=true;update();}});
+form.addEventListener('input',e=>{if(e.target.id==='proteinUnit')return;dirty=true;if(caseLabel){$('caseNote').textContent='虛構教學病例（已編輯）｜原始題目：'+caseOriginalNote;}update();});
+form.addEventListener('change',e=>{if(e.target.id!=='proteinUnit')return;const newUnit=e.target.value,factor=proteinUnit==='g/dL'?10:.1;if(proteinUnit!==newUnit)for(const k of ['pp','sp','pa','sa'])if($(k).value!=='')$(k).value=Number((Number($(k).value)*factor).toFixed(9));proteinUnit=newUnit;syncUnits();dirty=true;update();});
 document.querySelectorAll('[data-step]').forEach(e=>e.addEventListener('click',()=>go(Number(e.dataset.step))));$('prev').onclick=()=>go(step-1);$('next').onclick=()=>go(step+1);$('goSummary').onclick=()=>go(4);$('liveBar').onclick=()=>document.querySelector('.result-card').scrollIntoView({behavior:'smooth',block:'start'});
 $('reset').onclick=()=>confirmAction('清除目前所有輸入？',clear);
 $('loadCase').onclick=()=>{const key=$('caseSelect').value;if(!key){loadCase(key);return;}confirmAction('以教學病例取代目前輸入？',()=>loadCase(key));};
 $('confirmDialog').addEventListener('close',()=>{pendingAction=null;});$('cancelDialog').onclick=()=>{$('confirmDialog').close();pendingAction=null;};$('confirmDialogAction').onclick=()=>{const fn=pendingAction;pendingAction=null;$('confirmDialog').close();fn?.();};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('summaryText').textContent);$('copyStatus').textContent='已複製摘要。';}catch{const sel=window.getSelection(),range=document.createRange();range.selectNodeContents($('summaryText'));sel.removeAllRanges();sel.addRange(range);$('copyStatus').textContent='瀏覽器未允許直接複製，已選取摘要，請按 Ctrl/Cmd+C。';}};
 $('print').onclick=()=>window.print();$('download').onclick=()=>{const url=URL.createObjectURL(new Blob([$ ('summaryText').textContent],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='pleural-assessment.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
-update();go(0,false);
+function syncLiveBar(){const r=document.querySelector('.result-card').getBoundingClientRect();$('liveBar').classList.toggle('away',r.top<innerHeight-80&&r.bottom>80);}
+addEventListener('scroll',syncLiveBar,{passive:true});addEventListener('resize',syncLiveBar);
+update();go(0,false);syncLiveBar();

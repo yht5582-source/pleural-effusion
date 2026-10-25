@@ -59,3 +59,18 @@ test('PD high glucose yields supportive clue',()=>assert.ok(e({...base,pd:true,p
 test('PD low glucose does not exclude leak',()=>assert.ok(e({...base,pd:true,pg:100,sg:120}).ddx.find(x=>x.title.includes('胸腹膜')).next.includes('不能排除')));
 test('mixed pseudo and infection retains urgent infection',()=>{const r=e({...base,pp:3.2,sa:3.5,pa:1.8,hf:true,infection:'yes',ph:7.1,phReliable:'yes'});assert.equal(r.pseudo,true);assert.ok(r.urgent.length);});
 test('invalid labs do not drive cell-based diagnosis',()=>assert.ok(!e({...base,lymph:200}).ddx.some(x=>x.title==='結核性胸膜炎')));
+test('infection explicitly not suspected is labelled as such',()=>assert.equal(e({...base,infection:'no'}).infection.title,'目前不懷疑感染'));
+test('fever overrides infection=no',()=>assert.notEqual(e({...base,infection:'no',fever:true}).infection.title,'目前不懷疑感染'));
+test('entered but unconfirmed pH is named in the message',()=>assert.ok(e({infection:'yes',ph:7.1}).infection.text.includes('尚未確認採檢可靠性')));
+test('lymphocytic transudate does not add malignancy or TB',()=>{const t=e({...base,lymph:80}).ddx.map(x=>x.title);assert.ok(!t.includes('惡性胸水')&&!t.includes('結核性胸膜炎'));});
+test('lymphocytic exudate adds TB',()=>assert.ok(e({...base,pp:4,lymph:80}).ddx.some(x=>x.title==='結核性胸膜炎')));
+test('Hct ratio exactly 0.5 is hemothorax and urgent',()=>{const r=e({phct:20,bhct:40});assert.equal(r.hemothorax,true);assert.ok(r.urgent.some(u=>u.includes('血胸')));assert.ok(r.ddx.some(x=>x.title==='血胸'));});
+test('Hct ratio below 0.5 is not hemothorax',()=>{const r=e({phct:19,bhct:40});assert.equal(r.hemothorax,false);assert.ok(r.ddx.some(x=>x.title.startsWith('血性胸水')));});
+test('Hct over 100 is invalid',()=>assert.equal(e({...base,phct:120,bhct:40}).light,'invalid'));
+test('zero blood Hct is invalid',()=>assert.equal(e({...base,phct:10,bhct:0}).light,'invalid'));
+test('TG 110 is equivocal, 110.1 is chyle',()=>{assert.equal(e({tg:110}).tgLevel,'equivocal');assert.equal(e({tg:110.1}).tgLevel,'chyle');});
+test('TG 50 is equivocal, 49 is low',()=>{assert.equal(e({tg:50}).tgLevel,'equivocal');assert.equal(e({tg:49}).tgLevel,'low');});
+test('chyle TG gives chylothorax card',()=>assert.ok(e({tg:300}).ddx.some(x=>x.title==='乳糜胸')));
+test('cholesterol >200 with normal TG is pseudochylothorax',()=>{const r=e({chol:250,tg:40});assert.equal(r.pseudoChyle,true);assert.ok(r.ddx.some(x=>x.title==='假性乳糜胸'));});
+test('cholesterol >200 with chyle TG is not pseudochylothorax',()=>assert.equal(e({chol:250,tg:300}).pseudoChyle,false));
+test('high cholesterol without TG does not claim pseudochylothorax',()=>assert.equal(e({chol:250}).pseudoChyle,false));
