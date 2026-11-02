@@ -45,10 +45,10 @@
       if(d.ph<=7.2){infection={level:'danger',title:'高風險感染性胸水｜pH ≤7.20',text:'超音波確認有足夠、可安全到達的胸水時，應安排引流評估，並治療感染。[1]'};urgent.push(infection.title+'：優先安排安全引流評估。');}
       else if(d.ph<7.4){
         const ldhHigh=d.pl!==null&&gt(d.pl,900),gluLow=d.pg!==null&&!gt(d.pg,72);
-        const text=ldhHigh&&gluLow?'LDH >900 U/L 且 glucose ≤72 mg/dL：符合 BTS 考慮放置引流的條件，超音波見分隔時更應考慮。[1]'
-          :ldhHigh&&d.pg===null?'LDH >900 U/L：請補驗胸水 glucose；BTS 以 LDH >900 U/L 且 glucose ≤72 mg/dL作為考慮引流的條件。[1]'
-          :d.pl===null||d.pg===null?'請補驗胸水 LDH 與 glucose；LDH >900 U/L 且 glucose ≤72 mg/dL時考慮引流。[1]'
-          :'LDH 與 glucose 未同時達 BTS 考慮引流的條件；仍須結合分隔、胸水量與臨床病程，惡化時重新評估。[1]';
+        const text=ldhHigh&&gluLow?'LDH >900 U/L：符合 BTS 考慮放置引流的條件；glucose ≤72 mg/dL 更支持，持續發燒、胸水量多、CT 胸膜增強或超音波分隔亦同。[1]'
+          :ldhHigh?'LDH >900 U/L：符合 BTS 考慮放置引流的條件；持續發燒、胸水量多、glucose ≤72 mg/dL、CT 胸膜增強或超音波分隔更支持。[1]'
+          :d.pl===null?'請補驗胸水 LDH；BTS 以 LDH >900 U/L 作為考慮引流的條件。[1]'
+          :'LDH 未超過 900 U/L，未達 BTS 考慮引流的條件；仍須結合分隔、胸水量、glucose 與臨床病程，惡化時重新評估。[1]';
         infection={level:'warning',title:'中度風險｜7.20 < pH < 7.40',text};}
       else infection={level:'info',title:'pH 分層為低風險｜pH ≥7.40',text:'僅依此 pH 暫無立即引流指徵；持續臨床追蹤，惡化或分隔時重新評估，並不排除感染。[1]'};
     } else if(suspected){
@@ -81,11 +81,11 @@
     if(d.pd)add('腹膜透析相關胸腹膜交通',valid&&d.pg!==null&&d.sg!==null&&d.pg>d.sg?'胸水 glucose 高於血清，支持透析液漏入可能。':'PD 病人，尤其新出現單側／右側胸水需考慮。','配對測 glucose，檢視透析液與採檢時點；低梯度不能排除。同時評估容量過多／心衰竭。由腎臟／胸腔團隊評估核醫或其他影像確認。','5');
     if(d.bloody||hctRatio!==null){
       const hw=hctRatio===null?'已選擇肉眼血性；尚未輸入 hematocrit。':hemothorax?`Hct 比值 ${+hctRatio.toFixed(2)} ≥0.5：符合血胸。`:`Hct 比值 ${+hctRatio.toFixed(2)} <0.5：血性胸水但不符合血胸定義。`;
-      add(hemothorax?'血胸':'血性胸水／血胸待排',hw,hemothorax?'評估外傷、處置、抗凝、主動脈或惡性病；考慮胸管引流並會診胸腔外科，持續出血需緊急處理。':'測胸水與周邊血 hematocrit（比值 ≥0.5 為血胸）；血性胸水常見於惡性病、PE、外傷或處置後。','1,2');}
+      add(hemothorax?'血胸':'血性胸水／血胸待排',hw,hemothorax?'評估外傷、處置、抗凝、主動脈或惡性病；考慮胸管引流並會診胸腔外科，持續出血需緊急處理。':'測胸水與周邊血 hematocrit（比值 ≥0.5 為血胸）；血性胸水常見於惡性病、PE、外傷或處置後。','7,8');}
     if(d.milky||tgLevel!==null||pseudoChyle){
       const cw=tgLevel==='chyle'?`胸水 TG ${d.tg} mg/dL >110：支持乳糜胸。`:pseudoChyle?`胸水 cholesterol ${d.chol} mg/dL >200 且 TG 未 >110：支持假性乳糜胸。`:tgLevel==='equivocal'?`胸水 TG ${d.tg} mg/dL 介於 50–110：無法判定。`:tgLevel==='low'?`胸水 TG ${d.tg} mg/dL <50：乳糜胸可能性低。`:'已選擇乳白外觀；外觀本身不能確診。';
       const cn=tgLevel==='chyle'?'找胸管損傷原因：手術／外傷、淋巴瘤或其他惡性病；考慮淋巴管影像，並評估營養與引流量。':pseudoChyle?'多為長期胸水（結核、RA）；可查 cholesterol crystals，並評估胸膜增厚與病因。':tgLevel==='equivocal'?'加驗 chylomicrons（lipoprotein electrophoresis）確認；同時測 cholesterol。':'測 triglycerides、cholesterol，必要時 chylomicrons；並鑑別膿液。';
-      add(tgLevel==='chyle'?'乳糜胸':pseudoChyle?'假性乳糜胸':'乳糜／假性乳糜胸水',cw,cn,'1,2');}
+      add(tgLevel==='chyle'?'乳糜胸':pseudoChyle?'假性乳糜胸':'乳糜／假性乳糜胸水',cw,cn,'7,8');}
     if(!ddx.length)add('尚無足夠線索','先填臨床背景與胸水檢驗。','完成分類後仍需找病因；持續不明胸水應轉胸腔專科評估。','1,2');
     const atypical=d.side==='right'||d.side==='left'||d.fever||d.loculated||d.nonresponse||d.cancer||d.tb||d.pe;
     const sampling=d.stability==='unstable'?'先穩定病人，再由臨床團隊決定緊急處置。':atypical?'有單側、不典型或治療反應不佳線索：考慮超音波導引診斷性胸腔穿刺。':d.side==='bilateral'&&transContext?'典型雙側、臨床支持系統性病因時，可先治療並追蹤；出現不典型表現或未改善應重新評估穿刺。':'以病史、胸部影像與超音波確認是否需要診斷性穿刺。';

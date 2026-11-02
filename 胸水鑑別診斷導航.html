@@ -13,12 +13,28 @@
 @media(max-width:680px){header{height:70px;padding:0 17px}.brand{font-size:12px;gap:9px}.brand-icon{height:36px;width:36px;font-size:24px}.header-right{gap:0}.header-right button{padding:8px;font-size:12px}.sidebar{padding:10px 12px}.sidebar nav{gap:3px}.sidebar nav button{display:block;text-align:center;padding:8px 3px}.sidebar nav button b{margin:0 auto 5px}.sidebar nav button span{font-size:10px;white-space:nowrap}main{padding:25px 16px}.eyebrow{font-size:9px;letter-spacing:1.5px}h1{font-size:30px;letter-spacing:-.8px}.intro p{font-size:12px}.cases{flex-wrap:wrap;gap:8px;padding:12px;margin:20px 0}.cases label{width:100%;font-size:11px}.cases select{padding:8px 0;font-size:12px}.cases button{padding:8px 10px}.workspace{display:flex;flex-direction:column}.form-column{width:100%}.result-column{position:static;width:100%}.result-card{padding:20px}.legend-card{display:none}.panel{padding:20px 17px}.panel-heading{gap:10px;margin-bottom:22px}h2{font-size:19px}.check-grid{grid-template-columns:1fr 1fr;gap:7px}.check{font-size:11px;padding:9px 7px}.fields.two{gap:0 10px}.fields.three{grid-template-columns:1fr}.field label{font-size:12px}.field select{font-size:12px}.lab-header,.lab-row{grid-template-columns:66px 1fr 1fr;gap:8px}.lab-row>span{font-size:12px}.lab-row .field label{font-size:10px}.primary,.secondary{font-size:12px;padding:10px 12px}.step-actions .quiet{padding:10px 0}.step-actions span{font-size:10px}.step-actions{margin:17px 0}.status-title{font-size:23px}.mobile-break{display:block}footer{display:block}footer span{display:block;margin-top:5px}}
 .live-bar{display:none}@media(max-width:680px){body{padding-bottom:64px}.live-bar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:20;align-items:center;gap:10px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--ink);color:#fff;font:inherit;font-size:14px;font-weight:600;box-shadow:0 6px 20px rgba(23,59,64,.25);cursor:pointer;text-align:left}.live-bar #liveBarText{flex:1}.live-bar.away{opacity:0;pointer-events:none;transform:translateY(12px)}.live-bar{transition:opacity .2s,transform .2s}.live-bar .flag{background:var(--red);color:#fff;font-size:11px;padding:2px 8px;border-radius:999px}}@media print{.live-bar{display:none!important}body{background:white;color:black;font-size:11pt}header,.sidebar,.intro,.cases,#caseNote,.step-actions,.result-column,footer,.actions,#copyStatus,dialog,.step-panel:not([data-panel="4"]){display:none!important}.shell,.workspace,main,.form-column{display:block!important;width:100%;padding:0;margin:0}.step-panel[data-panel="4"]{display:block!important;border:0;padding:0}.timeline{display:none}.panel-heading{margin-bottom:12px}pre{background:white;border:0;padding:0;font-size:10pt}.sources{font-size:9pt}a{color:black;text-decoration:none}.callout{break-inside:avoid}.sources li{break-inside:avoid}}
 
+.apptabs{display:flex;gap:4px;padding:0 42px;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto}.apptabs button{border:0;background:none;color:var(--muted);font-weight:650;font-size:14px;padding:12px 16px;border-bottom:3px solid transparent;white-space:nowrap}.apptabs button:hover{color:var(--ink)}.apptabs button[aria-selected="true"]{color:var(--teal);border-bottom-color:var(--teal)}
+body:not([data-tab="tool"]) .live-bar,body:not([data-tab="tool"]) #reset{display:none}
+.teach-pane{max-width:1040px;margin:auto;padding:36px 38px 60px}.teach-head p{color:var(--muted);margin:0;font-size:14px}.teach-head{margin-bottom:22px}.teach-list{display:grid;gap:16px}
+.case-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px}.case-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-bottom:8px}.case-top h2{font-size:18px}.case-no{font-size:12px;font-weight:700;color:var(--teal)}.case-tag{font-size:11px;background:var(--soft);color:var(--teal);border-radius:4px;padding:2px 8px}.case-stem{margin:0 0 12px}.case-ask{font-weight:650;margin:12px 0}
+.lab-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:6px}.lab-chips div{background:#f4f7f4;border-radius:6px;padding:6px 10px;font-size:12px;color:var(--muted);line-height:1.5}.lab-chips b{display:block;color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
+.case-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.case-answer{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.case-answer h3{margin:0 0 6px;font-size:14px}.case-answer ul{margin:0 0 12px;padding-left:20px}.case-answer li{margin:6px 0;font-size:14px}.engine-box{background:#f4f7f4;border-radius:8px;padding:12px 14px;font-size:13px;margin-bottom:14px}.engine-box p{margin:4px 0}.cite{font-size:11px;color:var(--muted);margin-top:8px}
+.quiz-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:16px}.quiz-bar p{margin:0;flex:1 1 320px}.seg{display:inline-flex;border:1px solid #bfd0ca;border-radius:7px;overflow:hidden}.seg button{border:0;background:#fff;color:var(--teal);font-size:13px;font-weight:600;padding:8px 12px}.seg button+button{border-left:1px solid #bfd0ca}.seg button[aria-pressed="true"]{background:var(--teal);color:#fff}.quiz-score{font-size:13px;color:var(--muted)}.quiz-score b{color:var(--ink)}
+.q-top{display:flex;gap:8px;align-items:center;margin-bottom:8px;font-size:12px;font-weight:700;color:var(--teal)}.q-lv{font-size:11px;font-weight:600;border-radius:4px;padding:2px 8px;background:var(--soft);color:var(--teal)}.q-lv.adv{background:#fcf0dd;color:var(--amber)}.stem{margin:0 0 12px;font-weight:600}.opts{display:grid;gap:7px}.opt{display:flex;gap:10px;text-align:left;width:100%;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.55}.opt:not(:disabled):hover{border-color:#84afa3;background:#f4f8f5}.opt b{color:var(--teal);flex:none}.opt:disabled{opacity:1;cursor:default}.opt.right{border-color:var(--teal);background:#edf5f0}.opt.wrong{border-color:var(--red);background:#fff0ed}.explain{margin-top:12px;font-size:14px;background:#f4f7f4;border-radius:8px;padding:12px 14px}.explain strong.ok{color:var(--teal)}.explain strong.bad{color:var(--red)}
+.mm{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);gap:0 58px;align-items:center}.mm svg.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.mm svg path{fill:none;stroke-width:1.5}.mm svg path.l{stroke:#84afa3}.mm svg path.r{stroke:#d4b27c}.mm-root{position:relative;z-index:1;text-align:center;font-weight:650;font-size:18px;line-height:1.35;background:var(--ink);color:#fff;border-radius:12px;padding:18px 8px}.mm-root small{display:block;font-size:11px;font-weight:400;color:#b9dccd;margin-top:3px}.mm-side{position:relative;z-index:1;display:grid;gap:10px;min-width:0}.mm-title{font-size:12px;letter-spacing:1px;color:var(--muted);font-weight:700}.mm-node{background:var(--paper);border:1.5px solid #84afa3;border-radius:10px;min-width:0}.mm-side.right .mm-node{border-color:#d4b27c}.mm-btn{width:100%;border:0;background:none;color:var(--ink);text-align:left;font-weight:650;font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 12px}.mm-btn i{font-style:normal;color:var(--muted);flex:none}.mm-node ul{margin:0;padding:0 12px 10px 28px;display:grid;gap:5px;font-size:13px}.mm-node li small{margin-left:4px;font-size:11px;white-space:nowrap}
+.teach-refs{margin-top:26px;font-size:12px}.teach-refs summary{cursor:pointer;color:var(--teal);font-weight:650}.teach-refs ol{padding-left:22px;margin:8px 0 0}.teach-refs li{padding:2px 0}
+@media(max-width:880px){.apptabs{padding:0 12px}.teach-pane{padding:26px 22px 60px}}
+@media(max-width:820px){.mm{display:flex;flex-direction:column;align-items:stretch;gap:14px}.mm svg.links{display:none}.mm-root{order:-1}}
+@media(max-width:680px){.apptabs button{padding:11px 10px;font-size:13px;flex:1}.teach-pane{padding:22px 16px 60px}.case-card{padding:18px 16px}.opt{font-size:13px}.quiz-bar{align-items:stretch}.seg{display:flex}.seg button{flex:1}}
+@media print{.apptabs{display:none!important}.shell[hidden]{display:none!important}.teach-pane{padding:0;max-width:none}.quiz-bar,.case-actions{display:none}.case-card{break-inside:avoid;border:0;padding:0 0 14px}}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#main">跳至主要內容</a>
 <header><a class="brand" href="./"><span class="brand-icon" aria-hidden="true">P<span>+</span></span><span>PLEURAL GUIDE<small>胸水鑑別診斷導航</small></span></a><div class="header-right"><span class="tag">成人臨床・教學輔助</span><button type="button" id="reset" class="quiet">清除資料</button></div></header>
-<div class="shell">
+<nav class="apptabs" role="tablist" aria-label="功能分頁"><button type="button" role="tab" id="tab-tool" aria-controls="tool" data-t="tool">決策工具</button><button type="button" role="tab" id="tab-cases" aria-controls="cases" data-t="cases">示範病例</button><button type="button" role="tab" id="tab-quiz" aria-controls="quiz" data-t="quiz">考題</button><button type="button" role="tab" id="tab-map" aria-controls="map" data-t="map">心智圖</button></nav>
+<div class="shell" id="tool" role="tabpanel" aria-labelledby="tab-tool">
 <aside class="sidebar"><div class="side-label">評估路徑 <span>01—05</span></div><nav aria-label="評估步驟" id="steps">
 <button type="button" data-step="0" class="active" aria-current="step"><b>01</b><span>臨床起點<small>穩定度與病人背景</small></span></button>
 <button type="button" data-step="1"><b>02</b><span>胸水分類<small>Light’s criteria</small></span></button>
@@ -26,7 +42,7 @@
 <button type="button" data-step="3"><b>04</b><span>病因鑑別<small>線索與下一步檢查</small></span></button>
 <button type="button" data-step="4"><b>05</b><span>摘要與依據<small>列印・證據更新</small></span></button></nav>
 <div class="sidebar-note"><span class="dot"></span> 資料只在此頁計算<p>不收集識別資料、不上傳檢驗值。重新整理會清空輸入。</p></div>
-<div class="version">v1.2 · 文獻檢視 2026.10.25</div></aside>
+<div class="version">v1.3 · 文獻檢視 2026.11.02</div></aside>
 <main id="main" tabindex="-1">
 <section class="intro"><div class="eyebrow">PLEURAL EFFUSION · DECISION SUPPORT</div><h1>從胸水分類，<br class="mobile-break">走向病因判讀。</h1><p>先辨識急症，再串聯檢驗與臨床線索。分類結果不是病因確診。</p></section>
 <div class="cases"><label for="caseSelect">試用教學病例</label><select id="caseSelect"><option value="">選擇一個虛構病例…</option><option value="hf">01 心衰竭・典型漏出液</option><option value="pseudo">02 利尿後・假性滲出液</option><option value="infection">03 肺炎旁胸水・低 pH</option><option value="malignancy">04 淋巴球優勢・腫瘤線索</option><option value="pd">05 腹膜透析・右側胸水</option><option value="chyle">06 術後乳白胸水・乳糜胸</option><option value="missing">07 缺少配對血液・研究比較</option></select><button type="button" id="loadCase" class="secondary">載入病例</button></div>
@@ -54,16 +70,19 @@
 <div id="infectionResult"></div><p class="footnote">引流前需超音波確認可安全到達的胸水。RA 與惡性疾病也可能低 pH／低糖；分隔胸水不可只依單一取樣排除感染。[1]</p>
 </section>
 <section class="panel step-panel" data-panel="3" hidden><div class="panel-heading"><span class="step-number">04</span><div><h2>串聯病因與下一步</h2><p>以下是需要考慮的方向，不是已驗證的機率排名或確診。</p></div></div>
-<div class="fields three" id="cellLabs"></div><p class="footnote">細胞優勢與 ADA 是線索（漏出液的淋巴球優勢不具特異性，不據此加入病因）；感染、腫瘤與系統性病因可以共存。</p><h3>血性／乳白胸水 · 選填</h3><div class="fields three" id="fluidLabs"></div><p class="footnote">胸水／周邊血 Hct ≥0.5 為血胸；TG >110 mg/dL 支持乳糜胸、50–110 需驗 chylomicrons、<50 可能性低；cholesterol >200 mg/dL（填於步驟 02 研究比較欄）且 TG 未升高支持假性乳糜胸。[1,2]</p><div id="differentials"></div></section>
+<div class="fields three" id="cellLabs"></div><p class="footnote">細胞優勢與 ADA 是線索（漏出液的淋巴球優勢不具特異性，不據此加入病因）；感染、腫瘤與系統性病因可以共存。</p><h3>血性／乳白胸水 · 選填</h3><div class="fields three" id="fluidLabs"></div><p class="footnote">胸水／周邊血 Hct ≥0.5 為血胸；TG >110 mg/dL 支持乳糜胸、50–110 需驗 chylomicrons、<50 可能性低；cholesterol >200 mg/dL（填於步驟 02 研究比較欄）且 TG 未升高支持假性乳糜胸。[7,8]</p><div id="differentials"></div></section>
 <section class="panel step-panel" data-panel="4" hidden><div class="panel-heading"><span class="step-number">05</span><div><h2>評估摘要與證據</h2><p>輸出前請由臨床人員核對數值、採檢時間與病人現況。</p></div></div>
 <div class="actions"><button type="button" id="copy" class="primary">複製摘要</button><button type="button" id="print" class="secondary">列印／儲存 PDF</button><button type="button" id="download" class="quiet">下載文字</button></div><p id="copyStatus" role="status"></p><pre id="summaryText"></pre>
 <h3>標準的演進</h3><div class="timeline"><div><b>1972</b><span>Light’s criteria 建立高敏感度分類方法。</span></div><div><b>2012</b><span>Albumin gradient 補足心因性與肝性假性滲出液判讀。[4]</span></div><div><b>2023–24</b><span>BTS 與 ICS／NCCP：整合病因、梯度、NT-proBNP 與感染分層。[1,2]</span></div><div><b>2026</b><span>只驗胸水的 triple combination 大型研究；本工具列為研究比較。[3]</span></div></div>
 <h3>可追溯的參考資料</h3><ol class="sources" id="sources"></ol>
-<div class="callout neutral">用途：成人胸水評估與教學輔助，不適用腹水或心包積液。本頁未經前瞻性臨床驗證；醫療決策仍須整合完整病史、影像與臨床判斷。文獻檢視：2026-10-25。</div>
+<div class="callout neutral">用途：成人胸水評估與教學輔助，不適用腹水或心包積液。本頁未經前瞻性臨床驗證；醫療決策仍須整合完整病史、影像與臨床判斷。文獻檢視：2026-11-02。</div>
 </section></form><div class="step-actions"><button type="button" id="prev" class="quiet">← 上一步</button><span id="stepProgress">01 / 05</span><button type="button" id="next" class="primary">下一步：胸水分類 →</button></div></div>
 <aside class="result-column" aria-label="即時判讀"><div class="result-card"><div class="eyebrow">LIVE ASSESSMENT</div><h2>目前判讀</h2><div id="liveStatus" aria-live="polite"></div><div id="miniCriteria"></div><div id="safetyStatus"></div><div class="next-focus"><small>接下來</small><p id="nextFocus"></p></div><button type="button" class="summary-link" id="goSummary">檢視完整摘要 ↗</button></div><div class="legend-card"><b>判讀原則</b><p>任一陽性 → 滲出液<br>三項陰性 → 漏出液<br>資料不足 → 保留未分類</p><small>分型不會排除混合病因。</small></div></aside></div>
 <footer>為臨床思考提供路徑。<span>Light’s criteria · BTS 2023 · ICS/NCCP 2024</span></footer>
 </main></div>
+<section class="teach-pane" id="cases" role="tabpanel" aria-labelledby="tab-cases" hidden><div class="teach-head"><div class="eyebrow">WORKED CASES</div><h1>示範病例</h1><p>6 例皆為虛構教學病例。先自己判讀，再按「看判讀」；Light 與感染分層由本頁工具即時算出，也可帶入工具修改。</p></div><div class="teach-list" id="caseList"></div><div class="teach-refs" data-refs></div></section>
+<section class="teach-pane" id="quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden><div class="teach-head"><div class="eyebrow">SELF-ASSESSMENT</div><h1>考題</h1><p>20 題單選，基礎 10 題、高階 10 題。答後顯示解析與出處；作答紀錄不儲存，重新整理即清除。</p></div><div class="quiz-bar"><div class="seg" id="quizFilter" role="group" aria-label="難度篩選"><button type="button" data-v="all" aria-pressed="true">全部 20</button><button type="button" data-v="basic" aria-pressed="false">基礎 10</button><button type="button" data-v="adv" aria-pressed="false">高階 10</button></div><span class="quiz-score" id="quizScore" aria-live="polite"></span><button type="button" class="secondary" id="quizReset">重新作答</button></div><div class="teach-list" id="quizList"></div><div class="teach-refs" data-refs></div></section>
+<section class="teach-pane" id="map" role="tabpanel" aria-labelledby="tab-map" hidden><div class="teach-head"><div class="eyebrow">MIND MAP</div><h1>心智圖</h1><p>分為診斷與處置兩邊。點分支展開，每條都標出處。</p></div><div class="quiz-bar"><p class="muted" id="mapTags"></p><div class="actions"><button type="button" class="secondary" id="mapOpen">全部展開</button><button type="button" class="quiet" id="mapClose">全部收合</button></div></div><div class="mm" id="mm"></div><div class="teach-refs" data-refs></div></section>
 <button type="button" id="liveBar" class="live-bar" aria-label="跳至目前判讀"><span id="liveBarText">資料尚未完整</span><span id="liveBarFlag"></span><span aria-hidden="true">↓</span></button>
 <dialog id="confirmDialog"><h2 id="dialogTitle">清除目前資料？</h2><p>目前輸入將被清除，且無法復原。</p><div class="actions"><button type="button" id="cancelDialog" class="secondary">取消</button><button type="button" id="confirmDialogAction" class="primary">確認</button></div></dialog>
 <noscript><div class="callout danger">此工具需要 JavaScript 才能進行計算與引導，請啟用後重新整理。</div></noscript>
@@ -115,10 +134,10 @@
       if(d.ph<=7.2){infection={level:'danger',title:'高風險感染性胸水｜pH ≤7.20',text:'超音波確認有足夠、可安全到達的胸水時，應安排引流評估，並治療感染。[1]'};urgent.push(infection.title+'：優先安排安全引流評估。');}
       else if(d.ph<7.4){
         const ldhHigh=d.pl!==null&&gt(d.pl,900),gluLow=d.pg!==null&&!gt(d.pg,72);
-        const text=ldhHigh&&gluLow?'LDH >900 U/L 且 glucose ≤72 mg/dL：符合 BTS 考慮放置引流的條件，超音波見分隔時更應考慮。[1]'
-          :ldhHigh&&d.pg===null?'LDH >900 U/L：請補驗胸水 glucose；BTS 以 LDH >900 U/L 且 glucose ≤72 mg/dL作為考慮引流的條件。[1]'
-          :d.pl===null||d.pg===null?'請補驗胸水 LDH 與 glucose；LDH >900 U/L 且 glucose ≤72 mg/dL時考慮引流。[1]'
-          :'LDH 與 glucose 未同時達 BTS 考慮引流的條件；仍須結合分隔、胸水量與臨床病程，惡化時重新評估。[1]';
+        const text=ldhHigh&&gluLow?'LDH >900 U/L：符合 BTS 考慮放置引流的條件；glucose ≤72 mg/dL 更支持，持續發燒、胸水量多、CT 胸膜增強或超音波分隔亦同。[1]'
+          :ldhHigh?'LDH >900 U/L：符合 BTS 考慮放置引流的條件；持續發燒、胸水量多、glucose ≤72 mg/dL、CT 胸膜增強或超音波分隔更支持。[1]'
+          :d.pl===null?'請補驗胸水 LDH；BTS 以 LDH >900 U/L 作為考慮引流的條件。[1]'
+          :'LDH 未超過 900 U/L，未達 BTS 考慮引流的條件；仍須結合分隔、胸水量、glucose 與臨床病程，惡化時重新評估。[1]';
         infection={level:'warning',title:'中度風險｜7.20 < pH < 7.40',text};}
       else infection={level:'info',title:'pH 分層為低風險｜pH ≥7.40',text:'僅依此 pH 暫無立即引流指徵；持續臨床追蹤，惡化或分隔時重新評估，並不排除感染。[1]'};
     } else if(suspected){
@@ -151,11 +170,11 @@
     if(d.pd)add('腹膜透析相關胸腹膜交通',valid&&d.pg!==null&&d.sg!==null&&d.pg>d.sg?'胸水 glucose 高於血清，支持透析液漏入可能。':'PD 病人，尤其新出現單側／右側胸水需考慮。','配對測 glucose，檢視透析液與採檢時點；低梯度不能排除。同時評估容量過多／心衰竭。由腎臟／胸腔團隊評估核醫或其他影像確認。','5');
     if(d.bloody||hctRatio!==null){
       const hw=hctRatio===null?'已選擇肉眼血性；尚未輸入 hematocrit。':hemothorax?`Hct 比值 ${+hctRatio.toFixed(2)} ≥0.5：符合血胸。`:`Hct 比值 ${+hctRatio.toFixed(2)} <0.5：血性胸水但不符合血胸定義。`;
-      add(hemothorax?'血胸':'血性胸水／血胸待排',hw,hemothorax?'評估外傷、處置、抗凝、主動脈或惡性病；考慮胸管引流並會診胸腔外科，持續出血需緊急處理。':'測胸水與周邊血 hematocrit（比值 ≥0.5 為血胸）；血性胸水常見於惡性病、PE、外傷或處置後。','1,2');}
+      add(hemothorax?'血胸':'血性胸水／血胸待排',hw,hemothorax?'評估外傷、處置、抗凝、主動脈或惡性病；考慮胸管引流並會診胸腔外科，持續出血需緊急處理。':'測胸水與周邊血 hematocrit（比值 ≥0.5 為血胸）；血性胸水常見於惡性病、PE、外傷或處置後。','7,8');}
     if(d.milky||tgLevel!==null||pseudoChyle){
       const cw=tgLevel==='chyle'?`胸水 TG ${d.tg} mg/dL >110：支持乳糜胸。`:pseudoChyle?`胸水 cholesterol ${d.chol} mg/dL >200 且 TG 未 >110：支持假性乳糜胸。`:tgLevel==='equivocal'?`胸水 TG ${d.tg} mg/dL 介於 50–110：無法判定。`:tgLevel==='low'?`胸水 TG ${d.tg} mg/dL <50：乳糜胸可能性低。`:'已選擇乳白外觀；外觀本身不能確診。';
       const cn=tgLevel==='chyle'?'找胸管損傷原因：手術／外傷、淋巴瘤或其他惡性病；考慮淋巴管影像，並評估營養與引流量。':pseudoChyle?'多為長期胸水（結核、RA）；可查 cholesterol crystals，並評估胸膜增厚與病因。':tgLevel==='equivocal'?'加驗 chylomicrons（lipoprotein electrophoresis）確認；同時測 cholesterol。':'測 triglycerides、cholesterol，必要時 chylomicrons；並鑑別膿液。';
-      add(tgLevel==='chyle'?'乳糜胸':pseudoChyle?'假性乳糜胸':'乳糜／假性乳糜胸水',cw,cn,'1,2');}
+      add(tgLevel==='chyle'?'乳糜胸':pseudoChyle?'假性乳糜胸':'乳糜／假性乳糜胸水',cw,cn,'7,8');}
     if(!ddx.length)add('尚無足夠線索','先填臨床背景與胸水檢驗。','完成分類後仍需找病因；持續不明胸水應轉胸腔專科評估。','1,2');
     const atypical=d.side==='right'||d.side==='left'||d.fever||d.loculated||d.nonresponse||d.cancer||d.tb||d.pe;
     const sampling=d.stability==='unstable'?'先穩定病人，再由臨床團隊決定緊急處置。':atypical?'有單側、不典型或治療反應不佳線索：考慮超音波導引診斷性胸腔穿刺。':d.side==='bilateral'&&transContext?'典型雙側、臨床支持系統性病因時，可先治療並追蹤；出現不典型表現或未改善應重新評估穿刺。':'以病史、胸部影像與超音波確認是否需要診斷性穿刺。';
@@ -179,7 +198,9 @@ const sourceData=[
 ['Porcel et al. Revisiting Light’s criteria · ERJ Open Res 2026;12(2):00821-2025','https://pmc.ncbi.nlm.nih.gov/articles/PMC12991015/','診斷研究：7,280 例，只用胸水的 triple combination；驗證組敏感度 98%、特異度 70%。'],
 ['Bielsa et al. Cardiac and hepatic false exudates · 2012','https://doi.org/10.1111/j.1440-1843.2012.02155.x','原始研究：假性滲出液梯度。'],
 ['PD-related hydrothorax: single-center experience · 2021','https://pmc.ncbi.nlm.nih.gov/articles/PMC8722551/','病例系列：胸腹膜交通的診斷線索與影像。'],
-['Porcel et al. BANCA score · 2025','https://pmc.ncbi.nlm.nih.gov/articles/PMC12208600/','診斷研究：心因性胸水；NT-proBNP 門檻受族群影響，本頁不計算 BANCA。']
+['Porcel et al. BANCA score · 2025','https://pmc.ncbi.nlm.nih.gov/articles/PMC12208600/','診斷研究：心因性胸水；NT-proBNP 門檻受族群影響，本頁不計算 BANCA。'],
+['Pleural, peritoneal and pericardial effusions · Biochem Med 2014','https://pmc.ncbi.nlm.nih.gov/articles/PMC3936968/','回顧：血胸 Hct、TG 與 cholesterol 判讀。'],
+['Pleural effusion: diagnosis, treatment, and management · Open Access Emerg Med 2012','https://pmc.ncbi.nlm.nih.gov/articles/PMC4753987/','回顧：血胸與乳糜胸的胸水特徵。']
 ];
 function checks(items){return items.map(([key,text])=>`<label class="check"><input type="checkbox" name="${key}" id="${key}"><span>${text}</span></label>`).join('');}
 function input(key,label,unit=''){return `<div class="field"><label for="${key}">${label} <span class="unit ${['pp','sp','pa','sa'].includes(key)?'protein-unit':['pg','sg'].includes(key)?'glucose-unit':''}">${unit}</span></label><input id="${key}" name="${key}" type="number" min="0" step="any" inputmode="decimal" placeholder="未填寫"></div>`;}
@@ -232,7 +253,7 @@ function update(){
  $('liveBarFlag').className=r.urgent.length?'flag':'';$('liveBarFlag').textContent=r.urgent.length?'優先處理 '+r.urgent.length:'';
 }
 function summary(r,raw){
- const [title,en]=classification(r),lines=['成人胸水鑑別評估摘要','工具版本 v1.2｜文獻檢視 2026-10-25',caseLabel?'教學病例（虛構）：'+caseLabel:'個別評估（未輸入識別資料）','',`Light’s criteria：${title} / ${en}`,`可判讀 ${r.known}/3 項，陽性 ${r.positive}/3 項。`];
+ const [title,en]=classification(r),lines=['成人胸水鑑別評估摘要','工具版本 v1.3｜文獻檢視 2026-11-02',caseLabel?'教學病例（虛構）：'+caseLabel:'個別評估（未輸入識別資料）','',`Light’s criteria：${title} / ${en}`,`可判讀 ${r.known}/3 項，陽性 ${r.positive}/3 項。`];
  r.criteria.forEach(c=>lines.push(`• ${c.name}：${num(c.value,4)}；門檻 >${num(c.threshold,4)}；${c.positive===null?'未完成':c.positive?'陽性':'陰性'}`));
  lines.push('','輸入數值：');for(const [k,label]of Object.entries(PleuralEngine.labels)){if(raw[k]!==''&&raw[k]!=null)lines.push(raw[k]==='invalid'?`${label}：（無效輸入）`:`${label}：${raw[k]} ${['pp','sp','pa','sa'].includes(k)?raw.proteinUnit:['pg','sg','tg'].includes(k)?'mg/dL':['pl','sl','ul','ada'].includes(k)?'U/L':k==='nt'?'pg/mL':k==='chol'?'mg/dL':['lymph','neut','phct','bhct'].includes(k)?'%':''}`);}
  const checked=[...backgrounds,...clues].filter(([k])=>raw[k]).map(([,label])=>label);
@@ -263,6 +284,288 @@ $('print').onclick=()=>window.print();$('download').onclick=()=>{const url=URL.c
 function syncLiveBar(){const r=document.querySelector('.result-card').getBoundingClientRect();$('liveBar').classList.toggle('away',r.top<innerHeight-80&&r.bottom>80);}
 addEventListener('scroll',syncLiveBar,{passive:true});addEventListener('resize',syncLiveBar);
 update();go(0,false);syncLiveBar();
+
+</script>
+<script>
+(function (root) {
+  'use strict';
+  /*CASES-START*/
+  const CASES=[
+  {id:'t1',title:'利尿後的「滲出液」',tag:'假性滲出液',
+   stem:'74 歲男性，HFrEF。因呼吸喘住院，靜脈利尿 5 天後體重降 4 kg，雙側胸水仍在且左大於右，無發燒、無胸痛。超音波導引下抽左側胸水。',
+   ask:'Light 判為滲出液時，要如何解讀？要不要因此啟動惡性或結核檢查？',
+   note:'HFrEF 利尿 5 天後左大於右的雙側胸水。預期：Light 滲出液，SPAG 1.6 g/dL 支持假性滲出液，但不排除混合病因。',
+   data:{stability:'stable',pus:'no',side:'bilateral',hf:true,overload:true,diuretic:true,paired:'yes',pp:3.4,sp:6.2,pl:125,sl:220,ul:240,pa:1.7,sa:3.3,nt:6200,infection:'no'},
+   expect:{light:'exudate',pseudo:true,infection:'neutral',ddx:['心衰竭／容量過多']},
+   points:['分類仍寫 Light 滲出液，另註「可能假性滲出液」。約三分之一心衰竭胸水會被 Light 判為滲出液，利尿使胸水蛋白、LDH 上升。',
+    'SPAG >1.2 g/dL 支持漏出液機轉，albumin gradient 優於 protein gradient（>3.1 g/dL 只在沒有 albumin 時替代）。',
+    'NT-proBNP 切點各研究不同：ICS 用 1,500 pg/mL，BANCA 研究最佳切點 2,500 pg/mL。BTS 提醒血清標記不可單獨用於診斷，因為多種病因可能並存。',
+    '左右差距大、抽水前未改善都屬於非典型表現，這正是本例抽水的理由；梯度支持也不能排除感染或腫瘤，治療後仍未改善要重新評估。'],
+   src:'ICS/NCCP 2024 §6、§8；BTS 2023；BANCA 2025'},
+  {id:'t2',title:'肺炎第 5 天仍發燒',tag:'胸膜腔感染',
+   stem:'61 歲男性，糖尿病，社區型肺炎治療第 5 天仍發燒。右側胸水，超音波見多條分隔。抽出混濁但非膿性的液體，以血氣機立即測 pH。BUN 20 mg/dL（urea 約 7.1 mmol/L），血清 albumin 2.9 g/dL。',
+   ask:'pH 7.28 落在中度風險，下一步？若引流 3 天後液體停流、影像仍有殘留，再下一步？',
+   note:'肺炎第 5 天仍發燒、分隔胸水。預期：pH 7.28 中度風險，LDH >900 且合併低糖與分隔，考慮放引流管。',
+   data:{stability:'stable',pus:'no',side:'right',fever:true,loculated:true,paired:'yes',pp:4.6,sp:6.6,pl:1350,sl:260,ul:240,ph:7.28,phReliable:'yes',pg:58,infection:'yes',culture:'unknown',neut:86,lymph:9},
+   expect:{light:'exudate',infection:'warning',ddx:['肺炎旁胸水／胸膜腔感染']},
+   points:['BTS 2023：pH >7.2 且 <7.4 為中度風險，LDH >900 IU/L 時考慮放引流管；持續發燒、胸水量多、glucose ≤72 mg/dL、CT 胸膜增強或超音波分隔更支持。本例這些條件大多符合。',
+    '初次引流用 14 F 以下小管徑。微生物檢體除無菌容器外，取 5–10 mL 打入需氧與厭氧血瓶，併送周邊血液培養。',
+    'RAPID：urea 5–8 得 1、年齡 50–70 得 1、非膿性得 1、社區型 0、albumin ≥27 g/L 得 0，共 3 分為中度風險（PILOT 3 個月死亡率 9.2%）。BTS 建議用於風險分層與預後討論。',
+    '引流停止且仍有殘留：考慮 tPA 合併 DNase（MIST2 用 10 mg + 5 mg，每日 2 次共 3 天），不單用任一藥。同時評估外科；出血風險在抗凝、腎衰竭、血小板 <100×10⁹/L 或高 RAPID 分數時較高。'],
+   src:'BTS 2023；Breathe 2024；MIST2 2011；PILOT 2020'},
+  {id:'t3',title:'乳癌病史與第一次陰性細胞學',tag:'惡性胸水',
+   stem:'67 歲女性，乳癌術後 6 年。左側大量胸水、活動喘。門診第一次只送 15 mL，細胞學陰性。無發燒。本次超音波導引再抽。',
+   ask:'陰性細胞學可以排除惡性嗎？確診後要選 IPC 還是 talc？',
+   note:'乳癌病史、左側大量胸水、第一次細胞學陰性。預期：滲出液，惡性與結核都在鑑別內；陰性細胞學不能排除。',
+   data:{stability:'stable',pus:'no',side:'left',cancer:true,paired:'yes',pp:4.5,sp:6.7,pl:420,sl:230,ul:240,ph:7.38,phReliable:'yes',pg:88,infection:'no',lymph:78,neut:12,ada:16},
+   expect:{light:'exudate',infection:'neutral',ddx:['惡性胸水','結核性胸膜炎']},
+   points:['BTS：初次細胞學至少送 25 mL，可行時 50 mL，以直接抹片加 cell block 處理。少於 25 mL 且未確診，應再送較大量，但高度懷疑間皮瘤時例外。',
+    '細胞學陽性率約 40–87%，陰性應考慮進一步檢查；需要組織時用影像導引或胸腔鏡切片，不做盲目切片。切片也可提供腫瘤基因檢測所需檢體。',
+    '無症狀不需介入。有症狀先大量抽水（單次上限 1,500 mL 或出現症狀即停），看喘是否改善、肺是否復張。',
+    '肺可復張：與病人討論 IPC 或 talc。TIME2 兩組前 42 天呼吸困難無差異；AMPLE 的 IPC 組總住院 10 天對 12 天，同側再處置 4.1% 對 22.5%。肺不可復張或 pleurodesis 失敗：傾向 IPC。'],
+   src:'BTS 2023；ICS/NCCP 2024 §9–10；ATS/STS/STR 2018；TIME2 2012；AMPLE 2017'},
+  {id:'t4',title:'年輕人的淋巴球性滲出液',tag:'結核性胸膜炎',
+   stem:'32 歲男性，咳嗽、夜間盜汗與體重下降 6 週，同住家人去年肺結核。右側中量胸水，無分隔。肺實質影像無明顯空洞。胸水抗酸染色陰性。',
+   ask:'ADA 72 U/L 足以確診嗎？胸水培養陰性可以排除嗎？',
+   note:'結核接觸史、右側淋巴球性滲出液。預期：滲出液，ADA 高支持結核，但不能單獨確診，需組織取樣。',
+   data:{stability:'stable',pus:'no',side:'right',tb:true,paired:'yes',pp:5.2,sp:7.2,pl:480,sl:200,ul:240,ph:7.34,phReliable:'yes',pg:82,infection:'no',lymph:88,neut:6,ada:72},
+   expect:{light:'exudate',infection:'neutral',ddx:['結核性胸膜炎','惡性胸水']},
+   points:['BTS：高盛行族群可考慮以胸水 ADA 或 IFN-γ 輔助診斷；低盛行族群 ADA 可當排除檢查。解讀時要依本地盛行率。',
+    'ADA 40 U/L 是常用切點，文獻報告敏感度 92%、特異度 90%，但它是非特異的發炎標記，不是確診檢查。',
+    '胸水微生物與細胞學約 70% 的結核無法確診，胸水培養陰性不能排除。',
+    'BTS 建議所有疑似者優先取組織做培養與藥敏，因為 ADA 無法回答抗藥問題。淋巴球優勢同時要鑑別惡性疾病。'],
+   src:'BTS 2023；ICS/NCCP 2024 §9；Biochem Med 2014'},
+  {id:'t5',title:'肝硬化右側胸水合併發燒',tag:'肝性胸水・SBE',
+   stem:'58 歲男性，酒精性肝硬化 Child-Pugh C，有腹水。右側大量胸水，近兩天發燒。胸部影像未見肺炎。胸水白血球 900/µL，嗜中性球 70%（約 630/µL）。',
+   ask:'生化是漏出液，感染就排除了嗎？pH 中度風險要放胸管嗎？',
+   note:'肝硬化右側胸水合併發燒、無肺炎。預期：漏出液，但絕對 PMN 約 630/µL 符合 SBE；本工具不計算 PMN，也沒有 SBE 規則，需自行判讀。',
+   data:{stability:'stable',pus:'no',side:'right',cirrhosis:true,fever:true,paired:'yes',pp:1.6,sp:5.6,pl:110,sl:190,ul:240,pa:0.7,sa:2.4,ph:7.32,phReliable:'yes',pg:70,infection:'yes',culture:'unknown'},
+   expect:{light:'transudate',infection:'warning',ddx:['肝性胸水','肺炎旁胸水／胸膜腔感染']},
+   points:['自發性細菌性膿胸（SBE）：無肺炎下，胸水 PMN ≥500/µL，或 ≥250/µL 合併培養陽性。胸水可為漏出液或滲出液，所以 Light 不能排除。',
+    '工具限制：本頁只收嗜中性球百分比，不計算絕對值，也沒有 SBE 規則。pH 分層來自肺炎旁胸水的指引，不要直接套到此情境。',
+    '傳統胸管在肝性胸水應避免，死亡率高，且快速流失液體與蛋白可促發 AKI 與肝腦病變；SBE 也一般避免，除非感染嚴重或有明顯膿液。',
+    '處置比照 SBP：第三代頭孢菌素（如 ceftriaxone 2 g/日，7–10 天）依抗藥風險調整，白蛋白常用第 1 天 1.5 g/kg、第 3 天 1 g/kg，追蹤抽液看反應。難治者評估重複抽水、TIPS 與肝移植。'],
+   src:'Hepatic hydrothorax review 2026；ICS/NCCP 2024 §8'},
+  {id:'t6',title:'類風濕關節炎的乳白低 pH 胸水',tag:'假性乳糜胸',
+   stem:'64 歲男性，血清陽性 RA 15 年，左側胸水已知超過 2 年，近月變喘。無發燒、無新肺部浸潤。抽出乳白色液體，血氣機測 pH。',
+   ask:'pH 7.08 要照感染規則放引流管嗎？乳白色是乳糜胸嗎？',
+   note:'長期 RA 胸水、乳白低 pH、無感染徵象。預期：cholesterol 高且 TG 低支持假性乳糜胸，低 pH 不能自動套用感染引流規則。',
+   data:{stability:'stable',pus:'no',side:'left',autoimmune:true,milky:true,paired:'yes',pp:5.0,sp:7.4,pl:1150,sl:220,ul:240,chol:286,tg:38,ph:7.08,phReliable:'yes',pg:22,infection:'no',lymph:70,neut:15},
+   expect:{light:'exudate',infection:'warning',pseudoChyle:true,ddx:['假性乳糜胸','自體免疫胸膜炎（SLE／RA）']},
+   points:['BTS 明列：類風濕胸水與晚期惡性疾病可模仿肺炎旁胸水的低 pH 與分隔。pH 規則的前提是感染情境，不要只看數字。',
+    '乳白外觀要靠脂質判斷。Cholesterol 高（約 >200 mg/dL）且 TG 低（約 <50 mg/dL）支持假性乳糜胸，見於長期胸水；TG >110 mg/dL 才支持乳糜胸，金標準是 chylomicrons。',
+    '低 pH 仍要主動排除感染：送 Gram stain、培養與血瓶，有疑慮就重抽。長期胸水也要排除結核。',
+    'RA 胸水常見 glucose 低、LDH 高。臨床感染證據出現時，應改走胸膜腔感染路徑。'],
+   src:'BTS 2023；Biochem Med 2014；Open Access Emerg Med 2012；Mod Rheumatol 2025'}
+  ];
+  /*CASES-END*/
+
+  /*QUIZ-START*/
+  const QUIZ=[
+  {lv:'basic',q:'胸水 protein 2.0、血清 protein 6.0 g/dL；胸水 LDH 170、血清 LDH 300 U/L；本院血清 LDH 正常上限 240 U/L。依 Light’s criteria 分類為何？',
+   o:['漏出液，因為蛋白比值與 LDH 比值都未超過門檻','資料不足，要加驗 albumin 才能分類','滲出液，LDH 絕對值 >160 U/L','滲出液，蛋白比值 >0.5'],a:2,
+   e:'蛋白比值 0.33、LDH 比值 0.57 都陰性，但 170 >240×2/3（160），三項任一陽性即為滲出液。',s:'ICS/NCCP 2024；Light 1972',
+   chk:E=>{const r=E({pp:2,sp:6,pl:170,sl:300,ul:240});return r.light==='exudate'&&r.criteria[0].positive===false&&r.criteria[1].positive===false&&r.criteria[2].positive===true;}},
+  {lv:'basic',q:'Light’s criteria 的 LDH 絕對值門檻是某數值的 2/3，這個數值是？',
+   o:['本院血清 LDH 正常上限','病人這次抽血得到的血清 LDH','同一份胸水的 LDH','固定值 250 U/L，各院相同'],a:0,
+   e:'用檢驗室的正常上限，不是病人當次 LDH。250 U/L 是 2026 triple combination 研究用的胸水 LDH 切點，不是 Light 的定義。',s:'ICS/NCCP 2024；Porcel 2026',
+   chk:E=>E({pp:2,sp:6,pl:161,sl:400,ul:240}).criteria[2].positive===true},
+  {lv:'basic',q:'下列哪一項會使胸水 pH 假性降低？',
+   o:['針筒內殘留空氣','採檢後延遲才分析','使用血氣分析機測定','混入局部麻醉劑或 heparin'],a:3,
+   e:'BTS：局麻藥或 heparin 污染會降低 pH；殘留空氣與延遲則使 pH 升高。檢體應以血氣機迅速分析。',s:'BTS 2023；ICS/NCCP 2024 §5'},
+  {lv:'basic',q:'疑似胸膜腔感染，診斷性穿刺抽出肉眼膿液，下一步？',
+   o:['先送 pH，低於 7.2 才放引流管','放引流管，不需等胸水生化','先算完 Light’s criteria 確認為滲出液','只給抗生素，一週後再抽一次'],a:1,
+   e:'肉眼膿液即可診斷，不需其他胸水分析，應立即引流。',s:'Breathe 2024；BTS 2023',
+   chk:E=>E({pus:'yes'}).infection.level==='danger'},
+  {lv:'basic',q:'肺炎旁胸水，可靠的 pH 為 7.15，超音波見足量可安全到達的液體。依 BTS 應如何？',
+   o:['先給抗生素觀察 48 小時再重抽','補驗 LDH 與 glucose 後再決定','放置肋間引流管','直接安排 VATS 手術'],a:2,
+   e:'pH ≤7.2 為高風險，液體可安全到達就放引流管。LDH 是 pH 7.2–7.4 才需要；BTS 不建議以早期手術取代胸管作為初始治療。',s:'BTS 2023',
+   chk:E=>E({infection:'yes',ph:7.15,phReliable:'yes'}).infection.level==='danger'},
+  {lv:'basic',q:'已知心衰竭，雙側對稱少量胸水，無發燒、無胸痛，利尿後快速改善。是否需要診斷性穿刺？',
+   o:['不需常規穿刺','兩側都要立即抽','只抽較少的一側，可降低氣胸機率','一律先做胸膜切片再決定'],a:0,
+   e:'ICS Grade 1A：疑似漏出液不常規穿刺，除非有非典型表現（發燒、胸痛、單側或兩側差距大、心臟評估不符）或治療至少 3 天未改善。',s:'ICS/NCCP 2024 §8'},
+  {lv:'basic',q:'血性胸水，胸水 Hct 18%，周邊血 Hct 30%。如何判讀？',
+   o:['不是血胸，因為胸水 Hct 未達 20%','無法判定，要改看 RBC 計數','屬血性胸水但不符合血胸','符合血胸，比值 0.6，超過周邊血的一半'],a:3,
+   e:'胸水 Hct 超過周邊血 Hct 的 50% 即為血胸，應評估出血來源與引流。',s:'Biochem Med 2014；Open Access Emerg Med 2012',
+   chk:E=>E({phct:18,bhct:30}).hemothorax===true},
+  {lv:'basic',q:'食道手術後新出現乳白胸水，TG 320 mg/dL、cholesterol 60 mg/dL，最支持？',
+   o:['假性乳糜胸，常見於長期胸水','乳糜胸','已確立的膿胸，不需再鑑別','無法判斷，乳白外觀不能驗 TG'],a:1,
+   e:'TG >110 mg/dL 支持乳糜胸，cholesterol 低也符合，常見原因為手術、外傷或惡性疾病。金標準是偵測 chylomicrons。',s:'Open Access Emerg Med 2012；Biochem Med 2014',
+   chk:E=>E({tg:320,chol:60}).tgLevel==='chyle'&&E({tg:320,chol:60}).pseudoChyle===false},
+  {lv:'basic',q:'BTS 2023 建議，疑似惡性胸水初次送細胞學的量是？',
+   o:['至少 25 mL，可行時 50 mL','5 mL 內就夠，量多會稀釋癌細胞','固定送 500 mL，少於此量不予檢驗','不需送細胞學，直接做血清腫瘤標記'],a:0,
+   e:'量不足時仍可送但敏感度較低；少於 25 mL 且未確診應再送較大量。BTS 也不建議用標記取代細胞學。',s:'BTS 2023'},
+  {lv:'basic',q:'治療性胸腔穿刺，單次應在何時停止？',
+   o:['抽到 500 mL，不論症狀都必須停','抽到 1,500 mL，或更早出現症狀時','抽到 3,000 mL，僅胸痛才提前停止','不設上限，抽乾淨效果最好'],a:1,
+   e:'ICS Grade 2A。超過 1,500 mL 與氣胸、復張性肺水腫及需要胸管的比率上升有關。',s:'ICS/NCCP 2024 §10'},
+
+  {lv:'adv',q:'心衰竭病人，血清／胸水 protein 7.0／3.8 g/dL（Light 滲出液），血清／胸水 albumin 3.0／2.0 g/dL。假性滲出液如何判斷？',
+   o:['成立，protein gradient 3.2 >3.1','改判為漏出液，不再保留 Light 結果','不支持，albumin 優先，SPAG 1.0 ≤1.2','兩個梯度相加 >4.2 才算成立'],a:2,
+   e:'有 albumin 時以 SPAG 為主，protein gradient 只在沒有 albumin 時替代。即使支持，也是保留 Light 分類後另外註記。',s:'ICS/NCCP 2024 §6；Bielsa 2012',
+   chk:E=>E({pp:3.8,sp:7,pl:80,sl:200,ul:240,pa:2,sa:3,hf:true}).pseudo===false},
+  {lv:'adv',q:'肺炎合併持續發燒。可靠 pH 7.30、胸水 LDH 1,100 IU/L、glucose 65 mg/dL，超音波見分隔。依 BTS？',
+   o:['pH >7.2，不需引流','等 pH 降到 7.2 以下才放管','必須先有 CT 胸膜增強才能考慮','考慮放引流管'],a:3,
+   e:'pH 7.2–7.4 為中度風險；BTS 原文以 LDH >900 IU/L 為考慮引流的條件，發燒、低糖、分隔等可進一步支持。',s:'BTS 2023',
+   chk:E=>E({infection:'yes',ph:7.3,phReliable:'yes',pl:1100,pg:65}).infection.level==='warning'},
+  {lv:'adv',q:'疑似胸膜腔感染但無法立即測 pH。BTS 用哪個指標判斷高機率 CPPE 或感染，以協助決定放管？',
+   o:['血清 procalcitonin 升高','胸水 LDH >250 U/L','胸水 protein >3 g/dL','胸水 glucose <3.3 mmol/L（約 60 mg/dL）'],a:3,
+   e:'pH 與 glucose 高度相關。血清標記不能取代胸水分析；LDH 與 protein 的切點來自其他用途，不是感染的替代指標。',s:'BTS 2023',
+   chk:E=>E({infection:'yes',pg:40}).infection.level==='danger'&&E({infection:'yes',pg:60}).infection.level==='warning'},
+  {lv:'adv',q:'胸膜腔感染，引流已停止但影像仍有殘留。依 BTS 與 MIST2，腔內治療選何者？',
+   o:['單用 tPA，出血較少','單用 DNase，可降低黏稠度','tPA 合併 DNase','streptokinase，效果與合併療法相同'],a:2,
+   e:'MIST2：3 個月手術轉介，合併組 4% 對安慰劑 16%，單用 DNase 反而 39%。BTS 不建議單用任一藥，也不建議 streptokinase。',s:'MIST2 2011；BTS 2023'},
+  {lv:'adv',q:'78 歲，urea 9 mmol/L（BUN 約 25 mg/dL），肉眼膿液，院內感染，albumin 24 g/L。RAPID 分數與風險？',
+   o:['3 分，中度風險','6 分，高風險','4 分，中度風險','7 分，高風險'],a:1,
+   e:'urea >8 得 2、年齡 >70 得 2、膿性 0、院內 1、albumin <27 得 1，共 6 分。PILOT：高風險（5–7 分）3 個月死亡率 29.3%。注意膿性反而得 0 分。',s:'Breathe 2024；PILOT 2020'},
+  {lv:'adv',q:'有症狀的惡性胸水，大量抽水後肺無法復張（non-expandable lung）。下列何者最合適？',
+   o:['IPC，可先抽水看症狀是否改善','胸管加 talc slurry pleurodesis 最優先','反覆大量抽水直到肺完全復張','既然肺不張，就不做任何處置'],a:0,
+   e:'ATS/STS/STR 2018 建議此情境用 IPC 而非化學性 pleurodesis（弱建議）。BTS 認為 IPC 應考慮，但證據有限，要依病人選擇討論。',s:'ATS/STS/STR 2018；BTS 2023'},
+  {lv:'adv',q:'比較 IPC 與 talc 治療惡性胸水，下列哪一項敘述符合試驗結果？',
+   o:['TIME2：IPC 組前 42 天呼吸困難明顯較差','AMPLE：IPC 組總住院天數較少，同側再處置也較少','TIME2：talc 組初次住院時間較短，中位數為 0 天','AMPLE：兩組的同側再處置率幾乎相同'],a:1,
+   e:'AMPLE：總住院中位數 10 對 12 天，再處置 4.1% 對 22.5%。TIME2：前 42 天呼吸困難無差異，初次住院 IPC 0 天、talc 4 天。',s:'AMPLE 2017；TIME2 2012'},
+  {lv:'adv',q:'淋巴球性滲出液，ADA 72 U/L，胸水抗酸染色陰性，懷疑結核。依 BTS 哪一項正確？',
+   o:['仍以組織取樣做培養與藥敏為優先','ADA ≥40 U/L 即可確診並不需要其他檢查','胸水培養若為陰性，可以排除結核性胸膜炎','低盛行地區 ADA 高就足以開始治療並結案'],a:0,
+   e:'BTS：所有疑似者優先取組織培養與藥敏。低盛行族群 ADA 的用途是排除。ICS：約 70% 結核無法由胸水微生物確診，且 ADA 無法指引抗藥治療。',s:'BTS 2023；ICS/NCCP 2024 §9'},
+  {lv:'adv',q:'肝硬化右側漏出液，發燒、無肺炎，胸水白血球 900/µL、嗜中性球 70%。最合適的處置？',
+   o:['立刻放大口徑胸管並接持續吸引，把胸水全部引流乾淨','視為單純肝性胸水，只需增加利尿劑','既然是漏出液，就可以排除感染','診斷 SBE，靜脈抗生素，避免常規胸管'],a:3,
+   e:'PMN 約 630/µL（≥500）且無肺炎，符合 SBE，可呈漏出液。一般避免胸管，除非感染嚴重或有明顯膿液；白蛋白比照 SBP 使用。',s:'Hepatic hydrothorax review 2026'},
+  {lv:'adv',q:'腹膜透析 5 個月，新出現右側胸水。胸水 glucose 380、血清 130 mg/dL，蛋白與細胞都低。如何解讀？',
+   o:['梯度太高，可排除 PD 相關胸水','胸水高糖代表細菌感染','高度支持胸腹膜交通，仍需影像確認','須改驗 ADA，因為應先治療結核'],a:2,
+   e:'胸水－血清 glucose 梯度 250 mg/dL。單中心 12 例：>100 幾乎可診斷，50–100 高度懷疑，但 <50 不能排除。83% 為右側；以核醫或 CT 腹膜造影確認。',s:'Indian J Nephrol 2021（單中心 12 例）'}
+  ];
+  /*QUIZ-END*/
+
+  /*MAP-START*/
+  const TAGS='B＝BTS 2023、I＝ICS/NCCP 2024（§ 為章節）、R＝Breathe 2024、A＝ATS/STS/STR 2018、H＝Hepatic hydrothorax review 2026、L＝Biochem Med 2014、O＝Open Access Emerg Med 2012、P＝Indian J Nephrol 2021、D＝Hemodial Int 2013、T＝Porcel 2026';
+  const MAP={
+   left:[
+    ['要不要穿刺',[['單側、不明原因：抽（超音波導引）','I §8'],['典型雙側心／肝／腎因：先治療，不常規抽','I §8'],['發燒、胸痛、左右差距大、治療 ≥3 天未改善：要抽','I §8'],['血胸疑慮：驗胸水 Hct','I §8']]],
+    ['Light’s criteria',[['蛋白比 >0.5','I §6'],['LDH 比 >0.6','I §6'],['LDH >ULN×2/3（本院上限）','I §6'],['任一陽性即滲出液；缺值不推定漏出液','I §6']]],
+    ['假性滲出液',[['約 1/3 心衰竭被判為滲出液，利尿後更常見','I §6'],['SPAG >1.2 g/dL，優先','I §6'],['Protein gradient >3.1 g/dL，無 albumin 時替代','I §6'],['NT-proBNP 只作輔助，不單獨用','B']]],
+    ['細胞與生化線索',[['淋巴球優勢：結核，並鑑別惡性','O'],['ADA ≥40 U/L 常用，非確診','L'],['低 pH 低糖：感染、RA、晚期惡性','B'],['胸水 ANA 支持狼瘡胸膜炎','B']]],
+    ['外觀',[['膿：直接視為膿胸','R'],['血性：胸水／周邊 Hct >0.5 為血胸','L,O'],['乳白：TG >110 乳糜胸','O'],['乳白：cholesterol 高且 TG 低，假性乳糜胸','L']]],
+    ['研究比較',[['Triple：protein >3、LDH >250、cholesterol >55','T'],['驗證組敏感度 98%、特異度 70%','T'],['單中心回溯，不取代 Light','T']]]
+   ],
+   right:[
+    ['先處理急症',[['呼吸循環不穩先救，勿等分類','I §8'],['單次上限 1,500 mL 或症狀即停','I §10'],['全程超音波導引','I §8']]],
+    ['胸膜腔感染',[['pH ≤7.2：放管','B'],['pH 7.2–7.4：LDH >900 考慮；低糖、分隔支持','B'],['pH ≥7.4：不需立即引流','B'],['無 pH：glucose <3.3 mmol/L','B'],['初次引流 ≤14 F；檢體打血瓶','B']]],
+    ['引流不足時',[['tPA + DNase，不單用','B,R'],['MIST2：10 mg + 5 mg，每日 2 次，3 天','R'],['不適合時可考慮生理食鹽水灌洗','B'],['外科：持續感染或殘留','R'],['RAPID 0–2／3–4／5–7 評估預後','R']]],
+    ['惡性胸水',[['無症狀不處置','A'],['先大量抽水看反應與復張','A'],['可復張：IPC 或 talc，由病人選','B,A'],['不可復張或失敗：IPC','A'],['細胞學 ≥25 mL；陰性再切片','B']]],
+    ['結核',[['高盛行：ADA、IFN-γ 可輔助','B'],['低盛行：ADA 當排除檢查','B'],['組織培養與藥敏優先','B'],['約 70% 胸水檢查無法確診','I §9']]],
+    ['肝腎情境',[['肝性：限鈉、利尿、抽腹水；避免傳統胸管','H'],['SBE：PMN ≥500/µL；抗生素加白蛋白','H'],['難治：抽水、TIPS、移植評估','H'],['PD：glucose 梯度 >100 幾乎可診斷，<50 不排除','P'],['HD：76 例中尿毒性 23.7%、肺炎旁 23.7%、心衰竭 19.7%','D']]]
+   ]
+  };
+  /*MAP-END*/
+
+  const REFS=[
+   ['BTS Guideline for pleural disease. Thorax 2023','https://thorax.bmj.com/content/78/Suppl_3/s1'],
+   ['ICS/NCCP Pleural effusion guidelines, Section 1. Lung India 2024','https://pmc.ncbi.nlm.nih.gov/articles/PMC11093145/'],
+   ['Elsheikh et al. Diagnosis and management of pleural infection. Breathe 2024','https://pmc.ncbi.nlm.nih.gov/articles/PMC10790177/'],
+   ['Feller-Kopman et al. ATS/STS/STR Management of MPE. AJRCCM 2018','https://pubmed.ncbi.nlm.nih.gov/30272503/'],
+   ['Rahman et al. MIST2. NEJM 2011','https://pubmed.ncbi.nlm.nih.gov/21830966/'],
+   ['Corcoran et al. PILOT, RAPID validation. ERJ 2020','https://pubmed.ncbi.nlm.nih.gov/32675200/'],
+   ['Davies et al. TIME2. JAMA 2012','https://pubmed.ncbi.nlm.nih.gov/22610520/'],
+   ['Thomas et al. AMPLE. JAMA 2017','https://pmc.ncbi.nlm.nih.gov/articles/PMC5820726/'],
+   ['Hepatic hydrothorax: a comprehensive approach. GE Port J Gastroenterol 2026','https://pmc.ncbi.nlm.nih.gov/articles/PMC13043136/'],
+   ['Pleural, peritoneal and pericardial effusions. Biochem Med 2014','https://pmc.ncbi.nlm.nih.gov/articles/PMC3936968/'],
+   ['Pleural effusion: diagnosis, treatment, and management. Open Access Emerg Med 2012','https://pmc.ncbi.nlm.nih.gov/articles/PMC4753987/'],
+   ['PD-related hydrothorax, single centre. Indian J Nephrol 2021','https://pmc.ncbi.nlm.nih.gov/articles/PMC8722551/'],
+   ['Uremic pleuritis in chronic hemodialysis patients. Hemodial Int 2013','https://pubmed.ncbi.nlm.nih.gov/22716271/'],
+   ['Rheumatoid pleural effusion: a 29-case series. Mod Rheumatol 2025','https://pubmed.ncbi.nlm.nih.gov/39172636/'],
+   ['Porcel et al. BANCA score. ERJ Open Res 2025','https://pmc.ncbi.nlm.nih.gov/articles/PMC12208600/'],
+   ['Porcel et al. Revisiting Light’s criteria. ERJ Open Res 2026','https://pmc.ncbi.nlm.nih.gov/articles/PMC12991015/'],
+   ['Bielsa et al. Cardiac and hepatic false exudates. Respirology 2012','https://doi.org/10.1111/j.1440-1843.2012.02155.x']
+  ];
+  const API={CASES,QUIZ,MAP,TAGS,REFS};
+  if(typeof module!=='undefined'&&module.exports)module.exports=API;
+  root.PleuralTeach=API;
+})(typeof window!=='undefined'?window:globalThis);
+
+</script>
+<script>
+'use strict';
+(function(){
+ const {CASES,QUIZ,MAP,TAGS,REFS}=PleuralTeach;
+ const TABS=['tool','cases','quiz','map'];
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const LAB=[['pp','胸水 protein','g/dL'],['sp','血清 protein','g/dL'],['pl','胸水 LDH','U/L'],['sl','血清 LDH','U/L'],['ul','血清 LDH 正常上限','U/L'],['pa','胸水 albumin','g/dL'],['sa','血清 albumin','g/dL'],['ph','胸水 pH',''],['pg','胸水 glucose','mg/dL'],['nt','NT-proBNP','pg/mL'],['lymph','Lymphocytes','%'],['neut','Neutrophils','%'],['ada','ADA','U/L'],['chol','胸水 cholesterol','mg/dL'],['tg','胸水 TG','mg/dL']];
+ const fmt=(v,d=2)=>v===null?'—':String(+v.toFixed(d));
+ let showTab;
+
+ function engineBox(c){
+  const r=PleuralEngine.evaluate(c.data),[pr,lr,la]=r.criteria;
+  const mark=x=>x.positive===true?'陽性':x.positive===false?'陰性':'未完成';
+  const light={exudate:'滲出液',transudate:'漏出液',incomplete:'資料不足',invalid:'輸入需更正'}[r.light];
+  const rows=[`<p><b>Light：${light}</b>｜蛋白比 ${fmt(pr.value)}（${mark(pr)}）、LDH 比 ${fmt(lr.value)}（${mark(lr)}）、LDH ${fmt(la.value,0)} 對門檻 ${fmt(la.threshold,0)} U/L（${mark(la)}）</p>`];
+  if(r.spag!==null)rows.push(`<p>SPAG ${fmt(r.spag)} g/dL${r.pseudo?'：工具提示可能假性滲出液':''}</p>`);
+  if(r.pseudoChyle)rows.push('<p>Cholesterol >200 mg/dL 且 TG 未 >110：工具提示假性乳糜胸</p>');
+  rows.push(`<p>感染分層：${esc(r.infection.title)}</p>`,`<p>工具列出的方向：${r.ddx.map(x=>esc(x.title)).join('、')}</p>`);
+  return `<div class="engine-box"><div class="eyebrow">工具即時計算</div>${rows.join('')}</div>`;
+ }
+ function renderCases(){
+  document.getElementById('caseList').innerHTML=CASES.map((c,i)=>`<article class="case-card" id="${c.id}"><div class="case-top"><span class="case-no">病例 ${i+1}</span><h2>${esc(c.title)}</h2><span class="case-tag">${esc(c.tag)}</span></div>
+   <p class="case-stem">${esc(c.stem)}</p><div class="lab-chips">${LAB.filter(([k])=>c.data[k]!==undefined).map(([k,l,u])=>`<div>${l}<b>${c.data[k]}${u?` <small>${u}</small>`:''}</b></div>`).join('')}</div>
+   <p class="case-ask">${esc(c.ask)}</p><div class="case-actions"><button type="button" class="primary" data-show="${i}" aria-expanded="false">看判讀</button><button type="button" class="secondary" data-load="${i}">帶入工具</button></div>
+   <div class="case-answer" hidden>${engineBox(c)}<h3>教學重點</h3><ul>${c.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="cite">出處：${esc(c.src)}</div></div></article>`).join('');
+ }
+ document.getElementById('caseList').addEventListener('click',e=>{
+  const show=e.target.closest('[data-show]'),load=e.target.closest('[data-load]');
+  if(show){const a=show.closest('.case-card').querySelector('.case-answer');a.hidden=!a.hidden;show.textContent=a.hidden?'看判讀':'收合判讀';show.setAttribute('aria-expanded',String(!a.hidden));}
+  if(load){const c=CASES[+load.dataset.load];confirmAction('以示範病例取代目前輸入？',()=>{cases[c.id]={title:c.title,note:c.note,data:c.data};showTab('tool');loadCase(c.id);});}
+ });
+
+ let quizAns={},quizLv='all';
+ function renderQuiz(){
+  const L='ABCD';
+  document.getElementById('quizList').innerHTML=QUIZ.map((x,i)=>{
+   if(quizLv!=='all'&&x.lv!==quizLv)return '';
+   const got=quizAns[i],done=got!==undefined;
+   return `<article class="case-card"><div class="q-top">第 ${i+1} 題<span class="q-lv ${x.lv==='adv'?'adv':''}">${x.lv==='adv'?'高階':'基礎'}</span></div><p class="stem">${esc(x.q)}</p>
+    <div class="opts">${x.o.map((t,j)=>`<button type="button" class="opt ${done&&j===x.a?'right':''} ${done&&j===got&&j!==x.a?'wrong':''}" data-q="${i}" data-o="${j}" ${done?'disabled':''}><b>${L[j]}</b><span>${esc(t)}</span></button>`).join('')}</div>
+    ${done?`<div class="explain"><strong class="${got===x.a?'ok':'bad'}">${got===x.a?'答對':'答錯，正確答案 '+L[x.a]}</strong>。${esc(x.e)}<div class="cite">出處：${esc(x.s)}</div></div>`:''}</article>`;
+  }).join('');
+  const sc=lv=>{const q=QUIZ.map((x,i)=>[x,i]).filter(([x])=>lv==='all'||x.lv===lv),d=q.filter(([,i])=>quizAns[i]!==undefined);return [d.filter(([x,i])=>quizAns[i]===x.a).length,d.length,q.length];};
+  const [r,d,n]=sc('all'),[br,bd]=sc('basic'),[ar,ad]=sc('adv');
+  document.getElementById('quizScore').innerHTML=`已答 <b>${d}/${n}</b>，答對 <b>${r}</b>｜基礎 <b>${br}/${bd}</b>｜高階 <b>${ar}/${ad}</b>`;
+ }
+ document.getElementById('quizList').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;quizAns[+b.dataset.q]=+b.dataset.o;const y=scrollY;renderQuiz();scrollTo(0,y);});
+ document.getElementById('quizFilter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;quizLv=b.dataset.v;document.querySelectorAll('#quizFilter button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderQuiz();});
+ document.getElementById('quizReset').addEventListener('click',()=>{quizAns={};renderQuiz();});
+
+ const mapSide=(list,side,title)=>`<div class="mm-side ${side}"><div class="mm-title">${title}</div>${list.map(([t,lv])=>`<div class="mm-node" data-side="${side}"><button type="button" class="mm-btn" aria-expanded="false"><span>${esc(t)}</span><i>＋</i></button><ul hidden>${lv.map(([x,s])=>`<li>${esc(x)}<small>${esc(s)}</small></li>`).join('')}</ul></div>`).join('')}</div>`;
+ const mm=document.getElementById('mm');
+ mm.innerHTML=`<svg class="links" aria-hidden="true"></svg>${mapSide(MAP.left,'left','診斷')}<div class="mm-root">胸水<small>Pleural effusion</small></div>${mapSide(MAP.right,'right','處置')}`;
+ document.getElementById('mapTags').textContent='出處標記：'+TAGS;
+ function drawMap(){
+  const svg=mm.querySelector('svg.links');if(!mm.offsetParent||getComputedStyle(svg).display==='none')return;
+  const o=mm.getBoundingClientRect(),rt=mm.querySelector('.mm-root').getBoundingClientRect(),cy=rt.top+rt.height/2-o.top;
+  svg.setAttribute('viewBox',`0 0 ${o.width} ${o.height}`);
+  svg.innerHTML=[...mm.querySelectorAll('.mm-node')].map(n=>{
+   const b=n.querySelector('.mm-btn').getBoundingClientRect(),y=b.top+b.height/2-o.top,left=n.dataset.side==='left';
+   const x1=left?rt.left-o.left:rt.right-o.left,x2=left?b.right-o.left:b.left-o.left,mx=(x1+x2)/2;
+   return `<path class="${left?'l':'r'}" d="M${x1} ${cy} C${mx} ${cy} ${mx} ${y} ${x2} ${y}"/>`;
+  }).join('');
+ }
+ function setNode(n,open){n.querySelector('ul').hidden=!open;const b=n.querySelector('.mm-btn');b.setAttribute('aria-expanded',String(open));b.querySelector('i').textContent=open?'－':'＋';}
+ mm.addEventListener('click',e=>{const b=e.target.closest('.mm-btn');if(!b)return;const n=b.closest('.mm-node');setNode(n,n.querySelector('ul').hidden);drawMap();});
+ document.getElementById('mapOpen').onclick=()=>{mm.querySelectorAll('.mm-node').forEach(n=>setNode(n,true));drawMap();};
+ document.getElementById('mapClose').onclick=()=>{mm.querySelectorAll('.mm-node').forEach(n=>setNode(n,false));drawMap();};
+ addEventListener('resize',drawMap);
+
+ const refs=`<details><summary>教學內容的參考文獻（${REFS.length}）</summary><ol>${REFS.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener noreferrer">${esc(t)} ↗</a></li>`).join('')}</ol></details>`;
+ document.querySelectorAll('[data-refs]').forEach(e=>e.innerHTML=refs);
+
+ showTab=id=>{
+  TABS.forEach(t=>{document.getElementById(t).hidden=t!==id;document.getElementById('tab-'+t).setAttribute('aria-selected',String(t===id));});
+  document.body.dataset.tab=id;
+  if(id!=='tool'||location.hash)history.replaceState(null,'',id==='tool'?location.pathname+location.search:'#'+id);
+  if(id==='map')drawMap();
+ };
+ const fromHash=()=>{const h=location.hash.slice(1);return TABS.includes(h)?h:null;};
+ document.querySelector('.apptabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){showTab(b.dataset.t);scrollTo(0,0);}});
+ addEventListener('hashchange',()=>{const h=fromHash();if(h)showTab(h);});
+ renderCases();renderQuiz();showTab(fromHash()||'tool');
+})();
 
 </script>
 </body></html>

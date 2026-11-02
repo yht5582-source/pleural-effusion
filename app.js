@@ -9,7 +9,9 @@ const sourceData=[
 ['Porcel et al. Revisiting Light’s criteria · ERJ Open Res 2026;12(2):00821-2025','https://pmc.ncbi.nlm.nih.gov/articles/PMC12991015/','診斷研究：7,280 例，只用胸水的 triple combination；驗證組敏感度 98%、特異度 70%。'],
 ['Bielsa et al. Cardiac and hepatic false exudates · 2012','https://doi.org/10.1111/j.1440-1843.2012.02155.x','原始研究：假性滲出液梯度。'],
 ['PD-related hydrothorax: single-center experience · 2021','https://pmc.ncbi.nlm.nih.gov/articles/PMC8722551/','病例系列：胸腹膜交通的診斷線索與影像。'],
-['Porcel et al. BANCA score · 2025','https://pmc.ncbi.nlm.nih.gov/articles/PMC12208600/','診斷研究：心因性胸水；NT-proBNP 門檻受族群影響，本頁不計算 BANCA。']
+['Porcel et al. BANCA score · 2025','https://pmc.ncbi.nlm.nih.gov/articles/PMC12208600/','診斷研究：心因性胸水；NT-proBNP 門檻受族群影響，本頁不計算 BANCA。'],
+['Pleural, peritoneal and pericardial effusions · Biochem Med 2014','https://pmc.ncbi.nlm.nih.gov/articles/PMC3936968/','回顧：血胸 Hct、TG 與 cholesterol 判讀。'],
+['Pleural effusion: diagnosis, treatment, and management · Open Access Emerg Med 2012','https://pmc.ncbi.nlm.nih.gov/articles/PMC4753987/','回顧：血胸與乳糜胸的胸水特徵。']
 ];
 function checks(items){return items.map(([key,text])=>`<label class="check"><input type="checkbox" name="${key}" id="${key}"><span>${text}</span></label>`).join('');}
 function input(key,label,unit=''){return `<div class="field"><label for="${key}">${label} <span class="unit ${['pp','sp','pa','sa'].includes(key)?'protein-unit':['pg','sg'].includes(key)?'glucose-unit':''}">${unit}</span></label><input id="${key}" name="${key}" type="number" min="0" step="any" inputmode="decimal" placeholder="未填寫"></div>`;}
@@ -62,7 +64,7 @@ function update(){
  $('liveBarFlag').className=r.urgent.length?'flag':'';$('liveBarFlag').textContent=r.urgent.length?'優先處理 '+r.urgent.length:'';
 }
 function summary(r,raw){
- const [title,en]=classification(r),lines=['成人胸水鑑別評估摘要','工具版本 v1.2｜文獻檢視 2026-10-25',caseLabel?'教學病例（虛構）：'+caseLabel:'個別評估（未輸入識別資料）','',`Light’s criteria：${title} / ${en}`,`可判讀 ${r.known}/3 項，陽性 ${r.positive}/3 項。`];
+ const [title,en]=classification(r),lines=['成人胸水鑑別評估摘要','工具版本 v1.3｜文獻檢視 2026-11-02',caseLabel?'教學病例（虛構）：'+caseLabel:'個別評估（未輸入識別資料）','',`Light’s criteria：${title} / ${en}`,`可判讀 ${r.known}/3 項，陽性 ${r.positive}/3 項。`];
  r.criteria.forEach(c=>lines.push(`• ${c.name}：${num(c.value,4)}；門檻 >${num(c.threshold,4)}；${c.positive===null?'未完成':c.positive?'陽性':'陰性'}`));
  lines.push('','輸入數值：');for(const [k,label]of Object.entries(PleuralEngine.labels)){if(raw[k]!==''&&raw[k]!=null)lines.push(raw[k]==='invalid'?`${label}：（無效輸入）`:`${label}：${raw[k]} ${['pp','sp','pa','sa'].includes(k)?raw.proteinUnit:['pg','sg','tg'].includes(k)?'mg/dL':['pl','sl','ul','ada'].includes(k)?'U/L':k==='nt'?'pg/mL':k==='chol'?'mg/dL':['lymph','neut','phct','bhct'].includes(k)?'%':''}`);}
  const checked=[...backgrounds,...clues].filter(([k])=>raw[k]).map(([,label])=>label);
