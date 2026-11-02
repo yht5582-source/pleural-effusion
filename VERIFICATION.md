@@ -6,7 +6,7 @@
 - 內容來源：BTS 2023 全文、ICS/NCCP 2024 Section 1 全文、Breathe 2024、肝性胸水 review 2026、Biochem Med 2014、Open Access Emerg Med 2012、Indian J Nephrol 2021 全文；ATS 2018、MIST2、TIME2、AMPLE、PILOT、Hemodial Int 2013、Mod Rheumatol 2025 僅讀摘要。
 - 修正：pH 7.2–7.4 改依 BTS 2023 原文，LDH >900 IU/L 即考慮放管，glucose ≤72 mg/dL 改為支持因素（v1.1 依 Breathe 2024 Table 2 要求兩者同時成立）。
 - 修正：Hct、TG、cholesterol 門檻在 BTS 與 ICS Section 1 查無，工具出處由 [1,2] 改為新增的 [7] Biochem Med 2014、[8] Open Access Emerg Med 2012。
-- `node --test tests/*.cjs`：160 項通過。Playwright 實測 index.html 與單檔版（file://）：6 病例即時判讀、帶入工具、20 題作答與重設、心智圖、深層連結、原 7 個教學病例、1280 px 與 375 px（無水平捲動、無 console 錯誤）。內建瀏覽器的 preview 因 5 個伺服器上限未使用。
+- `node --test tests/*.cjs`：159 項通過。Playwright 實測 index.html 與單檔版（file://）：6 病例即時判讀、帶入工具、20 題作答與重設、心智圖、深層連結、原 7 個教學病例、1280 px 與 375 px（無水平捲動、無 console 錯誤）。內建瀏覽器的 preview 因 5 個伺服器上限未使用。
 
 ## v1.2（2026-10-25）
 
